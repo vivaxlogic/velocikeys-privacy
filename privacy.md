@@ -1,163 +1,37 @@
-# VelociKeys AI — Privacy Policy
+# VelociKeys AI Android Privacy Policy
 
-**Last updated: 2026-04-26**
+**Last updated 7 December 2026**
 
-VelociKeys AI ("the Keyboard", "we") is a privacy-first input method for
-Android. This document describes exactly what data the Keyboard handles,
-where it goes, and what control you have.
+Vivax Logic (Vivaxlogic on Google Play) operates VelociKeys AI for Android. You can contact us at [velocikeys@vivaxlogic.se](mailto:velocikeys@vivaxlogic.se). Features and settings can vary by app version.
 
-The TL;DR: **we do not collect, transmit, sell, or share what you type.**
-Optional features (AI rewrite, voice typing, contact suggestions) are
-explicitly opt-in and behave as described below.
+## Typing and data on your phone
 
----
+Ordinary typing, corrections and suggestions are processed on your phone. The app can store keyboard preferences, learned words, your personal dictionary, shortcuts and custom prompts. Clipboard history is optional and stays on your phone. Contact suggestions use contact names locally when you enable the feature and grant permission. The app does not upload your address book, clipboard history or a running record of what you type. Android system cloud backup is disabled for this app. If you export a keyboard backup or share a local report, you choose where to send it.
 
-## 1. What we do NOT collect
+## Sign-in, purchases and synchronisation
 
-The following categories of data are **never** collected, stored on our
-servers, or transmitted off your device:
+- **Sign-in.** If you choose Google sign-in, Google and Firebase Authentication process the account details returned by Google, such as your name, email address, account identifier and profile picture, if available. Firebase assigns an account ID and issues authentication tokens. We use that ID to manage access to account features. The base keyboard is available without signing in.
+- **Purchases.** Google Play handles payment. We and RevenueCat use purchase information, subscription status, receipts or purchase tokens, and app or account identifiers to verify purchases, restore access and prevent misuse. VelociKeys does not receive your full payment card details.
+- **Synchronisation.** In versions that support cloud sync, signing in can enable it automatically. Google Cloud Firestore stores the supported personal words, shortcuts, writing settings and AI preferences under your VelociKeys account, along with device records needed to manage sync. You can turn sync off or delete the stored copy from the app. Clipboard history and complete typed text are outside this sync feature.
 
-- The text you type
-- Your typing patterns (rhythm, speed, key sequences)
-- Swipe-typing gesture paths
-- Your personal dictionary / learned words
-- Words you delete or correct
-- Your contacts (unless you explicitly enable contact suggestions —
-  see §4 below)
-- Your microphone audio (unless you tap the mic button — see §3 below)
-- Your location, advertising ID, device identifiers, or any other
-  identifier outside the app sandbox
+## AI tools and dictation
 
-There is **no analytics SDK, no crash reporting SDK, no advertising SDK,
-and no tracking library** in the application. You can verify this by
-inspecting `app/build.gradle.kts` in the published source.
+If you enable the AI tools and request an action, VelociKeys sends the text the tool is acting on, the requested action, language settings and any instruction you include to our service hosted by Vercel. The service sends the text and instructions needed to OpenAI to generate the response. We may use account and usage counters to manage access, limits and abuse prevention. OpenAI does not use API inputs and outputs to train its models by default. Its standard abuse-monitoring logs may retain some content for up to 30 days, subject to its applicable policies and legal obligations. You can turn off AI access in the app's privacy settings. [OpenAI API data controls](https://platform.openai.com/docs/guides/your-data)
 
----
+When you start voice dictation, Android's installed speech-recognition service handles the microphone audio. Depending on that service and your device settings, it may process audio on the device or send it to the service provider. Vivax Logic does not receive or store the raw audio. When you send dictated text to an AI tool, the AI rules above apply to that text.
 
-## 2. What stays on your device
+## Diagnostics and security
 
-The following data is created and stored **only on your device**, in the
-application's private sandbox storage. None of it is uploaded anywhere
-unless you explicitly choose to share it (see §6):
+In versions with Firebase Crashlytics, crash reporting can be turned off in **Settings → Privacy and data**. Crash reports and diagnostics may include app and Android versions, device model, crash stack traces, app performance information and a randomly assigned installation identifier. VelociKeys does not attach typed text or your VelociKeys account ID to these reports. Some versions also save a local crash report that you can choose to share with support.
 
-| What | Where | Why | Removable |
-|---|---|---|---|
-| Personal dictionary (`UserDictionaryStore`) | `files/user_dict/` | Improves swipe-typing for words you commonly type | Settings → Personal Dictionary → Clear |
-| Learned-word list | `files/learned_words/` | Auto-corrects what the system learned from your usage | Settings → Learned Words → Clear |
-| Swipe debug log (debug builds only) | `cache/swipe-debug/` | Diagnoses swipe-typing accuracy issues | Diag → Clear log |
-| Crash reports | `files/crash_logs/` | Lets you share a crash report with support | Crash Reports → Delete all |
-| User preferences | `SharedPreferences` | Theme, sounds, vibration, language settings | Settings → Reset |
+The app and its services use encrypted connections to transfer data. Hosting, authentication, payment validation, AI and diagnostics providers may process connection and technical information to deliver and protect their services. Service providers may process data outside your country. We do not sell personal data or use keyboard content for advertising.
 
-When you uninstall the Keyboard, Android wipes the entire sandbox
-automatically. Nothing persists outside it.
+## Retention and deletion
 
----
+Account details and synchronised data are kept while they are needed for your account or until you ask us to delete them. Turning sync off stops future sync. To remove the existing cloud copy, use **Delete my data from the cloud**, where available, or contact us. Purchase, security and fraud-prevention records may be kept where needed to meet legal obligations, resolve transactions or prevent repeated trial abuse. A limited trial-use record may be kept in hashed form. Providers may retain service logs and backups according to their applicable retention terms.
 
-## 3. Voice typing (optional, off by default)
+To delete your VelociKeys account and associated data, open **Account → Delete account** in versions that offer it, or use the [VelociKeys account and data deletion page](https://vivaxlogic.github.io/velocikeys-privacy/delete-account.html). Deleting the VelociKeys account does not cancel a Google Play subscription or remove your local keyboard data. You can manage subscriptions separately in Google Play, and manage local data in the keyboard settings or Android's app settings.
 
-If you tap the microphone icon on the keyboard, the Keyboard will request
-the **`RECORD_AUDIO`** permission the first time. Audio is processed for
-speech-to-text using Android's system voice typing service (not by us).
-We do not store audio buffers and do not transmit them.
+## Your rights
 
-You can revoke microphone access at any time from Android Settings → Apps →
-VelociKeys → Permissions.
-
----
-
-## 4. Contact suggestions (optional, off by default)
-
-If you enable contact suggestions in Settings, the Keyboard will request
-the **`READ_CONTACTS`** permission. Contact names are then used to suggest
-completions when you start typing one (e.g., typing "Mar" suggests
-"Maria"). The contacts data is read only on demand and never stored or
-transmitted. Disabling the feature in Settings stops all reads
-immediately.
-
----
-
-## 5. AI features (optional, off by default)
-
-Some advanced features (text rewrite, translation) require sending the
-selected text to an AI backend over the internet. These features are:
-
-- **Off by default**. You activate them per-action by tapping a button
-  in the AI toolbar.
-- **Scoped to selection**. Only the text you explicitly select is sent —
-  never the surrounding document or anything you type elsewhere.
-- **Not retained**. Our backend processes the request and returns a
-  result; no copy of the request is stored long-term.
-
-If you do not want the AI features, do not tap the AI button. The
-keyboard works fully offline without them.
-
----
-
-## 6. Crash reports — local-first
-
-If the keyboard crashes, a crash report is written locally to
-`files/crash_logs/`. **Nothing is uploaded automatically.** From the
-Crash Reports screen you can:
-
-- See how many reports exist on your device
-- Preview each report
-- **Tap Share** to send a report yourself (e.g., by email) using the
-  Android system share sheet
-- **Tap Delete all** to wipe every report
-
-Only when you tap Share does any crash data leave your device, and only
-to the destination you choose.
-
----
-
-## 7. Swipe debug log (debug builds only)
-
-In debug-flavored builds (used for development and beta testing), a
-`SwipeDebugCapture` writes detailed swipe-typing traces to
-`cache/swipe-debug/`. This is gated behind a manifest flag and is **not
-present in Play Store release builds.** If you receive a beta build with
-this enabled, the same control applies: nothing is uploaded; you choose
-when to share.
-
----
-
-## 8. Children's privacy
-
-The Keyboard does not knowingly collect or process any personal
-information. It is suitable for users of any age and complies with
-COPPA / GDPR-K because no identifiable data is collected.
-
----
-
-## 9. Your rights (GDPR / CCPA)
-
-Because the Keyboard does not collect or transmit personal data, most
-GDPR / CCPA articles do not apply. The data that does exist (personal
-dictionary, learned words, preferences) lives entirely under your
-control on your device. You can:
-
-- **View**: Settings → Personal Dictionary, Learned Words, Crash Reports
-- **Export**: tap Share on any item to export it via the system share
-  sheet
-- **Delete**: each screen has a Clear / Delete All control; uninstalling
-  the Keyboard wipes everything
-
-For any question, contact the developer at
-[velocikeys@vivaxlogic.se](mailto:velocikeys@vivaxlogic.se).
-
----
-
-## 10. Changes to this policy
-
-If this policy changes, the new version will be published at the same
-URL with an updated "Last updated" date. Material changes will be
-disclosed in the app's changelog and onboarding screen.
-
----
-
-## 11. Source verification
-
-VelociKeys AI is built on the open-source HeliBoard / AOSP keyboard
-foundation. The full source code, including this privacy policy and the
-exact data-flow rules implemented in code, is available in the project
-repository for independent audit.
+Where applicable, you can request access, correction, erasure, restriction or portability of your personal data, object to processing and withdraw consent. We use personal data as necessary to deliver services you request, with your consent where applicable, for legitimate security and service-protection interests, and to meet legal obligations. Contact [velocikeys@vivaxlogic.se](mailto:velocikeys@vivaxlogic.se) to make a request. You can also contact your local data protection authority. In Sweden this is the [Swedish Authority for Privacy Protection (IMY)](https://www.imy.se/en/).
